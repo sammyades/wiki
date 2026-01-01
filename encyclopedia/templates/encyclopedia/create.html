@@ -1,0 +1,19 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    All Entries
+{% endblock %}
+
+{% block body %}
+    <h1>Create New Page</h1>
+    <form action="{% url 'create' %}" method="post">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Entry Title" required>
+        <br>
+        <textarea name="content" placeholder="Markdown content..." required></textarea>
+        <br>
+        <button type="submit" class="btn btn-primary">Save Page</button>
+
+    </form>
+
+{% endblock %}
